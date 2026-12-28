@@ -55,7 +55,7 @@ In sufficiently high dimension, on rational inputs with $L=1$, the best uniform 
 
 ### C. Relative scaling of planar modes
 
-For planar families $A_i(t)=e^{tc_i}B_i$ with fixed real $c_i$ and $\lvert\det B_i\rvert=1$, let $\ell(t)=\log L(A(t))$ and $g(t)=\log(L(A(t))/F(A(t)))$. The strictly advantageous parameters $t\ge0$ form either the empty set or $[0,t_*)$, with $t_*=\infty$ allowed. For $0\le s\le t$, $t>0$ and $g(t)>0$,
+For planar families $A_i(t)=e^{tc_i}B_i$ with fixed real $c_i$ and $\lvert\det B_i\rvert=1$, let $\ell(t)=\log L(A(t))$ and $g(t)=\log(L(A(t))/F(A(t)))$. The strictly advantageous parameters $t\ge0$ form either the empty set or $[0,t_{\ast})$, with $t_{\ast}=\infty$ allowed. For $0\le s\le t$, $t>0$ and $g(t)>0$,
 
 $$
 \ell(s)=\frac{s}{t}\ell(t),
