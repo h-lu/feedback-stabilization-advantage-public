@@ -1,0 +1,18 @@
+{
+  "challenge_module": "FeedbackRates.Blocks.Challenge",
+  "solution_module": "FeedbackRates.Blocks.Solution",
+  "theorem_names": [
+    "Feedback.blockDual",
+    "Feedback.scalarRules",
+    "Feedback.scalarEquality",
+    "Feedback.singularBlocks",
+    "Feedback.endpointInterval",
+    "Feedback.splitTest",
+    "Feedback.splitExample"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

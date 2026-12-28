@@ -1,0 +1,16 @@
+{
+  "challenge_module": "FeedbackRates.Histories.Challenge",
+  "solution_module": "FeedbackRates.Histories.Solution",
+  "theorem_names": [
+    "Feedback.returnBounds",
+    "Feedback.historyCompiler",
+    "Feedback.bitCode",
+    "Feedback.separatedSlots",
+    "Feedback.returnExponent"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

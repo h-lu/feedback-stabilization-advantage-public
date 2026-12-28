@@ -1,0 +1,15 @@
+{
+  "challenge_module": "FeedbackRates.Covering.Challenge",
+  "solution_module": "FeedbackRates.Covering.Solution",
+  "theorem_names": [
+    "Feedback.intervalNet",
+    "Feedback.manyPreimages",
+    "Feedback.levelSets",
+    "Feedback.exceptionalLevels"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

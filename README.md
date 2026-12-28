@@ -1,45 +1,121 @@
 # When does state feedback improve the rate of a linear switched system?
 
-**Haibo Lu — Shanghai Institute of Technology, Shanghai, China**
+**Haibo Lu · Shanghai Institute of Technology**
 
-[Read the paper (44 pages)](paper/main.pdf) · [Download the standalone LaTeX source](paper/source.zip)
+[Read the paper (44 pages)](paper/main.pdf) · [Standalone LaTeX source](paper/source.zip)
 
-## The problem and why it matters
+## The question
 
-Consider a discrete-time switched linear system
+A switching schedule fixed in advance must work for every initial state. A controller that observes the current state can choose different modes for different states. When does that information improve the best exponential rate, and can we decide from the matrices whether it helps?
 
-\[
-x_{k+1}=A_{i_k}x_k,\qquad A_i\in\mathbb R^{d\times d}.
-\]
+This is Open Question 1 in Section 7 of [Jungers and Mason (2017), *SIAM Journal on Control and Optimization*](https://doi.org/10.1137/15M1027802). The paper gives a mathematical characterization of equality, proves that no general decision algorithm exists on exact rational inputs, and identifies structured families where the comparison is decidable.
 
-A switching signal chosen in advance must work for every initial state. A state-feedback controller can instead choose the mode using the current state. Let \(L\) denote the lower spectral radius (the best exponential rate under one common switching signal), and \(F\) the stabilizability radius (the worst, over nonzero initial states, of the best rate attainable when the switching signal may depend on that state). Then \(F\le L\).
+## Model and rates
 
-Jungers and Mason explicitly asked when these rates coincide, and whether the equality can be decided algorithmically ([SIAM Journal on Control and Optimization, 2017, Section 7, Open Question 1](https://doi.org/10.1137/15M1027802)). This is not merely a question of whether a particular switching law works: it asks when state information provides a genuine advantage, how large that advantage can be, and whether the distinction is computable from the matrices.
+Consider a discrete-time linear system in which the controller chooses a mode at each step:
+
+$$
+x_{k+1}=A_{i_k}x_k,\qquad
+\mathcal A=\{A_0,\ldots,A_{m-1}\}\subset\mathbb R^{d\times d}.
+$$
+
+For a word $w=i_0\cdots i_{n-1}$, write $A_w=A_{i_{n-1}}\cdots A_{i_0}$. The lower spectral radius
+
+$$
+L=\lim_{n\to\infty}\min_{\lvert w\rvert=n}\lVert A_w\rVert^{1/n}
+$$
+
+is the infimum of rates achievable by a common switching signal. The feedback rate $F$ is the worst, over nonzero initial states, of the infimum of rates $r>0$ for which some signal and constant $C>0$ satisfy
+
+$$
+\lVert x_n\rVert\le C r^n\lVert x_0\rVert
+\quad\text{for all }n\ge0.
+$$
+
+The signal and constant may depend on the initial state. In particular $F\le L$; the paper also proves that stationary state feedback realizes every rate strictly above $F$ with a uniform constant. Smaller rates are better. This is a controlled choice of switching mode, not the problem of stability under arbitrary adversarial switching.
 
 ## Main results
 
-| Result | What the paper establishes |
-| --- | --- |
-| **Theorem A: equality and undecidability** | For any finite real matrix family and any norm, \(F=L\) exactly when a unit vector satisfies \(\|A_wx\|\ge L^{|w|}\) for every nonempty word. For rational input, equality is \(\Pi^0_2\)-complete and strict improvement is \(\Sigma^0_2\)-complete. Hardness persists in the stated integer restrictions with \(F=1\), even with just one varying integer entry. |
-| **Theorem B: exact size of the advantage** | For \(m,d\ge2\) and \(L>0\), the possible ratios \(L/F\) are exactly \([1,m)\). Every value is realized by real invertible upper-triangular families with \(L=1\); rational examples are dense. In the determinant-modulus-one planar setting the supremum is \(\sqrt m\). In sufficiently high dimension the optimal uniform absolute error of a rational-valued algorithm estimating the ratio on rational input with \(L=1\) is \((m-1)/2\). |
-| **Theorem C: relative mode scaling** | For planar families \(A_i(t)=e^{tc_i}B_i\) with \(|\det B_i|=1\), the parameter set \(t\ge0\) on which feedback strictly improves the rate is empty or \([0,t_*)\), including an unbounded interval. The paper gives a sharp quantitative comparison of the log-rate gap along this ray. |
-| **Theorem D: structured algorithmic boundary** | Equality is decidable for rational three-dimensional upper-triangular pairs with positive diagonals, using the four-exponentials result. Strict improvement is c.e.-complete in the specified higher-dimensional fixed-positive-diagonal families with \(L=1\), and undecidability persists with a single varying rational entry in a suitable two-mode family. |
+### A. Equality and undecidability
 
-Thus the paper answers the original question by both a mathematical characterization and an impossibility result for a general decision algorithm. It also identifies an exact quantitative performance range and structured regimes where the distinction becomes decidable.
+For every finite real matrix family and any norm, $F=L$ if and only if there is a unit vector $x$ such that
 
-## Scope and reading guide
+$$
+\lVert A_wx\rVert\ge L^{\lvert w\rvert}
+\quad\text{for every nonempty word }w.
+$$
 
-These are discrete-time, finite-family results; they do not claim a general algorithm for continuous-time systems or all nonlinear switching laws. The general advantage endpoint \(m\) is excluded, and the planar determinant-one result gives a supremum rather than claiming every family attains it. Exact rational-input and promised-rate restrictions are essential to the computational claims. See the precise theorem statements in the paper.
+On rational inputs equality is $\Pi^0_2$-complete, and strict improvement $F<L$ is $\Sigma^0_2$-complete, under computable many-one reductions. The classifications persist for integer matrices with $F=1$, in dimension five with a fixed number of modes and for two modes in a fixed dimension. In each restriction all entries except a single integer in one matrix can be fixed.
 
-- Start with the introduction and Section 2 for the rate definitions and the equality criterion.
-- Sections 3–4 develop undecidability and geometric estimates.
-- Sections 5–8 treat relative scaling and structured triangular families.
-- Sections 9–10 establish the sharp advantage range and limits of algorithmic approximation.
+### B. Sharp size of the advantage
+
+For $m,d\ge2$ and $L>0$, the possible advantages $L/F$ are exactly $[1,m)$. Every value is realized by an invertible real upper-triangular family with $L=1$, and rational families with $L=1$ give a dense subset. In dimension two with $\lvert\det A_i\rvert=1$, the supremum is $\sqrt m$. With one mode or one state dimension, the only advantage is one.
+
+In sufficiently high dimension, on rational inputs with $L=1$, the best uniform absolute error achievable by a rational-valued approximation algorithm for $L/F$ is $(m-1)/2$. A constant estimate $(m+1)/2$ attains the bound.
+
+### C. Relative scaling of planar modes
+
+For planar families $A_i(t)=e^{tc_i}B_i$ with fixed real $c_i$ and $\lvert\det B_i\rvert=1$, let $\ell(t)=\log L(A(t))$ and $g(t)=\log(L(A(t))/F(A(t)))$. The strictly advantageous parameters $t\ge0$ form either the empty set or $[0,t_*)$, with $t_*=\infty$ allowed. For $0\le s\le t$, $t>0$ and $g(t)>0$,
+
+$$
+\ell(s)=\frac{s}{t}\ell(t),
+\qquad g(s)\ge\frac{1+s/t}{2}g(t).
+$$
+
+The coefficient is sharp for each $s/t$ and $m\ge2$, even for families rational at $t$.
+
+### D. Structured decision boundaries
+
+Equality is decidable for rational upper-triangular pairs of order three with positive diagonals, using the four-exponentials result. Among invertible rational upper-triangular families with fixed positive diagonals and $L=1$, strict improvement is computably enumerable complete in dimension six with a fixed number of modes, and for two modes in a fixed dimension. In both settings only two entries of one matrix need vary. For a suitable fixed pair, varying just one rational entry already gives undecidability.
+
+## A concrete illustration
+
+Example 7.2 shows why inspecting adjacent coordinate blocks is insufficient. For the rational upper-triangular matrices
+
+$$
+A_0=\begin{pmatrix}
+2&0&0\\
+0&1/4&1/2\\
+0&0&1/2
+\end{pmatrix},
+\qquad
+A_1=\begin{pmatrix}
+1/2&-8&3/2\\
+0&1/4&0\\
+0&0&2
+\end{pmatrix},
+$$
+
+all eigenvalues are positive. The common-signal rate is $L=1$, but $F<1$. Both adjacent two-dimensional blocks have equal rates. The feedback advantage arises through the intermediate coordinate, not through either adjacent block alone.
+
+## Ideas of the proofs and scope
+
+The equality criterion follows from finite word covers of the unit sphere at a rate below $L$. For undecidability, matrix products encode accepting computation histories; whether accepting histories have unbounded lengths determines the comparison of rates. Sharp ratio bounds use singular-value and volume estimates while upper-triangular affine direction dynamics realize the full interval. The structured decision results reduce the comparison to diagonal log rates and off-diagonal coupling.
+
+The four-exponentials result is an external arithmetic dependency: Corollary 7.5 uses its real case for equality of ratios of logarithms, and Theorem 7.7 uses it to detect a possible three-way tie. The external result does not by itself verify the control argument. The paper also uses the Subspace Theorem in the three-dimensional analysis.
+
+These are discrete-time finite-matrix-family results. They do not give a general decision algorithm for continuous-time or nonlinear switched systems, and exact input and promised-rate restrictions matter. The endpoint $m$ is excluded, and the planar determinant-modulus-one result is a supremum.
+
+## Reading guide
+
+- Sections 2–3: equality criterion and computational complexity.
+- Section 4: singular-value and geometric bounds.
+- Section 5: relative mode scaling.
+- Section 6: common switching signal for multiple blocks.
+- Sections 7–8: structured decision and undecidability boundaries.
+- Section 9: sharp ratio construction and scaling comparison.
+- Section 10: limits of algorithmic approximation.
 
 ## Reproduction and formal verification
 
-The PDF and 19-module standalone TeX source are the frozen 44-page version. Verify the files with `sha256sum -c SHA256SUMS`. The source ZIP contains its own file manifest and pdfLaTeX reconstruction instructions. The paper provides mathematical proofs; the Lean formalization is a separate work in progress and is **not yet claimed as verified**. It will be developed on the dedicated `lean-formalization` branch.
+The PDF and standalone LaTeX source are the frozen 44-page publication. Verify the files with `sha256sum -c SHA256SUMS`; the source archive contains its own manifest and reconstruction instructions.
+
+[![Lean verification](https://github.com/h-lu/feedback-stabilization-advantage-public/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/feedback-stabilization-advantage-public/actions/workflows/lean.yml)
+
+The [Lean formalization](formalization/) covers 89 distinct frozen research and supporting claims in 16 groups. All 89 passed local statement correspondence and three kernel checks (LeanChecker, ConRon and NanoDa); their axiom sets use only `propext`, `Classical.choice` and `Quot.sound`. The [target map](formalization/verification/targets.tsv) and [group verification summary](formalization/verification/groups.tsv) record the verified scope and source/export hashes. The proof code incorporates licensed four-exponentials and OpenAI/Lean library sources; see [attribution](formalization/third-party/four-exponentials/NOTICE.md).
+
+Lean 4.36.0 and the Mathlib revision are pinned. The GitHub Actions workflow rebuilds each Solution and audits the target axioms. The workflow status is shown above, separately from the completed local verification. No official protected Comparator acceptance or Palomar registration is claimed for this release. Challenge modules contain intentional statement placeholders and are not proofs.
 
 ## License and citation
 
-Copyright © 2026 Haibo Lu. The manuscript (PDF/TeX) and this README are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Future original Lean code will use Apache-2.0; third-party sources retain their respective licenses. Cite the paper using the title and author above, December 2026.
+Copyright © 2026 Haibo Lu. The manuscript (PDF/TeX) and this README are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original Lean code is licensed under Apache-2.0; third-party sources retain their respective licenses. Cite Haibo Lu, *When does state feedback improve the rate of a linear switched system?*, December 2026.

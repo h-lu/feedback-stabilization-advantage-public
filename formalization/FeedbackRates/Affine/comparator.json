@@ -1,0 +1,15 @@
+{
+  "challenge_module": "FeedbackRates.Affine.Challenge",
+  "solution_module": "FeedbackRates.Affine.Solution",
+  "theorem_names": [
+    "Feedback.affineReturns",
+    "Feedback.affineLimits",
+    "Feedback.preimageGrowth",
+    "Feedback.adjustment"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

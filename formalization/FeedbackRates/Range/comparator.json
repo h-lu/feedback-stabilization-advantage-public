@@ -1,0 +1,20 @@
+{
+  "challenge_module": "FeedbackRates.Range.Challenge",
+  "solution_module": "FeedbackRates.Range.Solution",
+  "theorem_names": [
+    "Feedback.volumeBound",
+    "Feedback.secondLimit",
+    "Feedback.largeAdvantage",
+    "Feedback.commutingAndDet",
+    "Feedback.planarUnit",
+    "Feedback.strictEndpoint",
+    "Feedback.range",
+    "Feedback.planarSup",
+    "Feedback.signedPair"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

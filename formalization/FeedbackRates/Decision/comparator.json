@@ -1,0 +1,18 @@
+{
+  "challenge_module": "FeedbackRates.Decision.Challenge",
+  "solution_module": "FeedbackRates.Decision.Solution",
+  "theorem_names": [
+    "Feedback.representation",
+    "Feedback.programClasses",
+    "Feedback.rationalHierarchy",
+    "Feedback.integerHierarchy",
+    "Feedback.certificates",
+    "Feedback.rateSearches",
+    "Feedback.separatedEquality"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

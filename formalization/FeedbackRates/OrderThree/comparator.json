@@ -1,0 +1,15 @@
+{
+  "challenge_module": "FeedbackRates.OrderThree.Challenge",
+  "solution_module": "FeedbackRates.OrderThree.Solution",
+  "theorem_names": [
+    "Feedback.threeChart",
+    "Feedback.seriesArithmetic",
+    "Feedback.chartExamples",
+    "Feedback.endpointAlgorithm"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

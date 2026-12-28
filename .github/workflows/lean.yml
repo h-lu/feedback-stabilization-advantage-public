@@ -1,0 +1,54 @@
+name: Lean formal verification
+on:
+  push:
+    branches: [main]
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'SHA256SUMS']
+  pull_request:
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'SHA256SUMS']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [Accuracy, Affine, Arithmetic, Blocks, Changes, Coupling, Covering, Cuts, Decision, Histories, OneEntry, OrderThree, Range, Rates, Ray, Triangular]
+    env:
+      LEAN_NUM_THREADS: "2"
+      LAKE_ARTIFACT_CACHE: "false"
+    defaults:
+      run:
+        shell: bash
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the frozen source and licenses
+        run: sha256sum --check --strict --quiet verification/sources.sha256
+      - name: Install pinned Lean
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: formalization
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-github-cache: "false"
+          use-mathlib-cache: "false"
+      - name: Fetch the relevant Mathlib cache
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 'version 4.36.0,'
+          mapfile -t modules < <(python3 check.py "${{ matrix.group }}" --imports)
+          test "${#modules[@]}" -gt 0
+          lake exe cache get "${modules[@]}"
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Rebuild proof and audit all frozen targets
+        run: |
+          python3 check.py "${{ matrix.group }}"
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json

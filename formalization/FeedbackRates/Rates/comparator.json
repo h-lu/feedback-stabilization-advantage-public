@@ -1,0 +1,22 @@
+{
+  "challenge_module": "FeedbackRates.Rates.Challenge",
+  "solution_module": "FeedbackRates.Rates.Solution",
+  "theorem_names": [
+    "Feedback.rates",
+    "Feedback.extrema",
+    "Feedback.wordFormulas",
+    "Feedback.finiteCover",
+    "Feedback.equalityWitness",
+    "Feedback.scaledConvergence",
+    "Feedback.commonScale",
+    "Feedback.stationary",
+    "Feedback.coordinates",
+    "Feedback.invariant",
+    "Feedback.cone"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "FeedbackRates.OneEntry.Challenge",
+  "solution_module": "FeedbackRates.OneEntry.Solution",
+  "theorem_names": [
+    "Feedback.oneParameter",
+    "Feedback.leftCuts",
+    "Feedback.undecidableEntry",
+    "Feedback.subsequenceReduction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

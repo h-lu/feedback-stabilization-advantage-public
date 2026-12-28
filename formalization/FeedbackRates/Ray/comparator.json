@@ -1,0 +1,19 @@
+{
+  "challenge_module": "FeedbackRates.Ray.Challenge",
+  "solution_module": "FeedbackRates.Ray.Solution",
+  "theorem_names": [
+    "Feedback.costCriterion",
+    "Feedback.penalty",
+    "Feedback.transition",
+    "Feedback.rayBound",
+    "Feedback.raySharp",
+    "Feedback.rayContinuity",
+    "Feedback.rotationThreshold",
+    "Feedback.rotationAlgorithm"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

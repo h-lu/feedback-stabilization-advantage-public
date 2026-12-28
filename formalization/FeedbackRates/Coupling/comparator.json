@@ -1,0 +1,16 @@
+{
+  "challenge_module": "FeedbackRates.Coupling.Challenge",
+  "solution_module": "FeedbackRates.Coupling.Solution",
+  "theorem_names": [
+    "Feedback.triangularRates",
+    "Feedback.coupling",
+    "Feedback.positiveExample",
+    "Feedback.lineTest",
+    "Feedback.halfLine"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "FeedbackRates.Accuracy.Challenge",
+  "solution_module": "FeedbackRates.Accuracy.Solution",
+  "theorem_names": [
+    "Feedback.idleCode",
+    "Feedback.fixedL",
+    "Feedback.optimalError",
+    "Feedback.integralBoundary",
+    "Feedback.twoRatePromises"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

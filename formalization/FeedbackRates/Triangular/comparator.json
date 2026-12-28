@@ -1,0 +1,16 @@
+{
+  "challenge_module": "FeedbackRates.Triangular.Challenge",
+  "solution_module": "FeedbackRates.Triangular.Solution",
+  "theorem_names": [
+    "Feedback.triangularAlgorithm",
+    "Feedback.signAlgorithm",
+    "Feedback.orderThreeDecision",
+    "Feedback.sixDimensional",
+    "Feedback.twoModes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

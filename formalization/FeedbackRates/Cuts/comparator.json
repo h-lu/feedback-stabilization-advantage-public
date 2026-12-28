@@ -1,0 +1,15 @@
+{
+  "challenge_module": "FeedbackRates.Cuts.Challenge",
+  "solution_module": "FeedbackRates.Cuts.Solution",
+  "theorem_names": [
+    "Feedback.cuts",
+    "Feedback.equalCosts",
+    "Feedback.remainingTest",
+    "Feedback.effectivePenalty"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "FeedbackRates.Changes.Challenge",
+  "solution_module": "FeedbackRates.Changes.Solution",
+  "theorem_names": [
+    "Feedback.changeBound",
+    "Feedback.countLevels",
+    "Feedback.thresholds",
+    "Feedback.changeHierarchy"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
