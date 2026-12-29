@@ -1,0 +1,116 @@
+version: v0.4
+project:
+  name: When does state feedback improve the rate of a linear switched system?
+  description: 'Exact state-feedback advantage for discrete-time finite matrix families:
+    equality, rational-input undecidability, sharp ratios, and structured decision
+    boundaries. This verification group contains the frozen Ray claims.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - math.LO
+sources:
+- title: When does state feedback improve the rate of a linear switched system?
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/feedback-stabilization-advantage-public/blob/a39cb109ed72a943986ff613f5476db37e49819b/paper/main.pdf
+  note: Frozen 44-page manuscript and precise source anchors in verification/targets.tsv.
+status:
+  scope: 8 frozen declarations in group Ray; 89 total across 16 independent groups.
+    All passed local statement correspondence and three independent kernel checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Challenge placeholders are intentional. Solution proofs locally accepted;
+    official protected verification pending. Third-party licenses and provenance preserved
+    in NOTICE.
+  main_results:
+  - declaration: Feedback.costCriterion
+    file: FeedbackRates/Ray/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Ray/comparator.json
+  - declaration: Feedback.penalty
+    file: FeedbackRates/Ray/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Ray/comparator.json
+  - declaration: Feedback.transition
+    file: FeedbackRates/Ray/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Ray/comparator.json
+  - declaration: Feedback.rayBound
+    file: FeedbackRates/Ray/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Ray/comparator.json
+  - declaration: Feedback.raySharp
+    file: FeedbackRates/Ray/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Ray/comparator.json
+  - declaration: Feedback.rayContinuity
+    file: FeedbackRates/Ray/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Ray/comparator.json
+  - declaration: Feedback.rotationThreshold
+    file: FeedbackRates/Ray/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Ray/comparator.json
+  - declaration: Feedback.rotationAlgorithm
+    file: FeedbackRates/Ray/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Ray/comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+  notes: AI-assisted statement alignment, proof work, independent semantic audit,
+    and local replay; author is responsible for the reported manuscript.
+alignment:
+  namespace: Feedback
+  statements:
+  - source: thm:costs planar.tex 42 / eq:HK planar.tex 28
+    lean: Feedback.costCriterion
+    module: FeedbackRates.Ray.Solution
+    status: proved
+  - source: eq:penalty planar.tex 145
+    lean: Feedback.penalty
+    module: FeedbackRates.Ray.Solution
+    status: proved
+  - source: thm:ray introduction.tex 184 / eq:simultaneous planar.tex 170
+    lean: Feedback.transition
+    module: FeedbackRates.Ray.Solution
+    status: proved
+  - source: thm:ray introduction.tex 184 / eq:ray introduction.tex 191
+    lean: Feedback.rayBound
+    module: FeedbackRates.Ray.Solution
+    status: proved
+  - source: thm:ray introduction.tex 184 / eq:integer range.tex 160
+    lean: Feedback.raySharp
+    module: FeedbackRates.Ray.Solution
+    status: proved
+  - source: sec:planar planar.tex 1
+    lean: Feedback.rayContinuity
+    module: FeedbackRates.Ray.Solution
+    status: proved
+  - source: sec:planar planar.tex 1
+    lean: Feedback.rotationThreshold
+    module: FeedbackRates.Ray.Solution
+    status: proved
+  - source: sec:planar planar.tex 1
+    lean: Feedback.rotationAlgorithm
+    module: FeedbackRates.Ray.Solution
+    status: proved
+review:
+  status: Local semantic assessment and kernel verification completed; protected official
+    preflight pending.

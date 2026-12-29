@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: When does state feedback improve the rate of a linear switched system?
+  description: 'Exact state-feedback advantage for discrete-time finite matrix families:
+    equality, rational-input undecidability, sharp ratios, and structured decision
+    boundaries. This verification group contains the frozen Covering claims.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - math.LO
+sources:
+- title: When does state feedback improve the rate of a linear switched system?
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/feedback-stabilization-advantage-public/blob/a39cb109ed72a943986ff613f5476db37e49819b/paper/main.pdf
+  note: Frozen 44-page manuscript and precise source anchors in verification/targets.tsv.
+status:
+  scope: 4 frozen declarations in group Covering; 89 total across 16 independent groups.
+    All passed local statement correspondence and three independent kernel checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Challenge placeholders are intentional. Solution proofs locally accepted;
+    official protected verification pending. Third-party licenses and provenance preserved
+    in NOTICE.
+  main_results:
+  - declaration: Feedback.intervalNet
+    file: FeedbackRates/Covering/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Covering/comparator.json
+  - declaration: Feedback.manyPreimages
+    file: FeedbackRates/Covering/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Covering/comparator.json
+  - declaration: Feedback.levelSets
+    file: FeedbackRates/Covering/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Covering/comparator.json
+  - declaration: Feedback.exceptionalLevels
+    file: FeedbackRates/Covering/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Covering/comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+  notes: AI-assisted statement alignment, proof work, independent semantic audit,
+    and local replay; author is responsible for the reported manuscript.
+alignment:
+  namespace: Feedback
+  statements:
+  - source: lem:net steering.tex 18 / eq:scales steering.tex 20 / eq:mass steering.tex
+      28 / eq:net steering.tex 37 / sec:cover cover.tex 1
+    lean: Feedback.intervalNet
+    module: FeedbackRates.Covering.Solution
+    status: proved
+  - source: lem:X steering.tex 135 / eq:Xmap steering.tex 131 / eq:alphabetdigits
+      steering.tex 144
+    lean: Feedback.manyPreimages
+    module: FeedbackRates.Covering.Solution
+    status: proved
+  - source: lem:Y steering.tex 182 / eq:Y steering.tex 171 / eq:Yword steering.tex
+      176
+    lean: Feedback.levelSets
+    module: FeedbackRates.Covering.Solution
+    status: proved
+  - source: lem:exception steering.tex 220 / eq:extra steering.tex 223 / eq:extra-length
+      steering.tex 232
+    lean: Feedback.exceptionalLevels
+    module: FeedbackRates.Covering.Solution
+    status: proved
+review:
+  status: Local semantic assessment and kernel verification completed; protected official
+    preflight pending.

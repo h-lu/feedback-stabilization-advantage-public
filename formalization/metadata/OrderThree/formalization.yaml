@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: When does state feedback improve the rate of a linear switched system?
+  description: 'Exact state-feedback advantage for discrete-time finite matrix families:
+    equality, rational-input undecidability, sharp ratios, and structured decision
+    boundaries. This verification group contains the frozen OrderThree claims.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - math.LO
+sources:
+- title: When does state feedback improve the rate of a linear switched system?
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/feedback-stabilization-advantage-public/blob/a39cb109ed72a943986ff613f5476db37e49819b/paper/main.pdf
+  note: Frozen 44-page manuscript and precise source anchors in verification/targets.tsv.
+status:
+  scope: 4 frozen declarations in group OrderThree; 89 total across 16 independent
+    groups. All passed local statement correspondence and three independent kernel
+    checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Challenge placeholders are intentional. Solution proofs locally accepted;
+    official protected verification pending. Third-party licenses and provenance preserved
+    in NOTICE.
+  main_results:
+  - declaration: Feedback.threeChart
+    file: FeedbackRates/OrderThree/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/OrderThree/comparator.json
+  - declaration: Feedback.seriesArithmetic
+    file: FeedbackRates/OrderThree/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/OrderThree/comparator.json
+  - declaration: Feedback.chartExamples
+    file: FeedbackRates/OrderThree/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/OrderThree/comparator.json
+  - declaration: Feedback.endpointAlgorithm
+    file: FeedbackRates/OrderThree/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/OrderThree/comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+  notes: AI-assisted statement alignment, proof work, independent semantic audit,
+    and local replay; author is responsible for the reported manuscript.
+alignment:
+  namespace: Feedback
+  statements:
+  - source: thm:threepositive threepositive.tex 11 / eq:threechart threepositive.tex
+      78 / eq:bothends threepositive.tex 124
+    lean: Feedback.threeChart
+    module: FeedbackRates.OrderThree.Solution
+    status: proved
+  - source: eq:mechanical threepositive.tex 108 / lem:irrational arithmetic.tex 65
+      / eq:subspace arithmetic.tex 28 / eq:units arithmetic.tex 42
+    lean: Feedback.seriesArithmetic
+    module: FeedbackRates.OrderThree.Solution
+    status: proved
+  - source: ex:endpoints threepositive.tex 328
+    lean: Feedback.chartExamples
+    module: FeedbackRates.OrderThree.Solution
+    status: proved
+  - source: thm:threepositive threepositive.tex 11 / eq:mechanical threepositive.tex
+      108
+    lean: Feedback.endpointAlgorithm
+    module: FeedbackRates.OrderThree.Solution
+    status: proved
+review:
+  status: Local semantic assessment and kernel verification completed; protected official
+    preflight pending.

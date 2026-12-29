@@ -1,0 +1,94 @@
+version: v0.4
+project:
+  name: When does state feedback improve the rate of a linear switched system?
+  description: 'Exact state-feedback advantage for discrete-time finite matrix families:
+    equality, rational-input undecidability, sharp ratios, and structured decision
+    boundaries. This verification group contains the frozen Coupling claims.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - math.LO
+sources:
+- title: When does state feedback improve the rate of a linear switched system?
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/feedback-stabilization-advantage-public/blob/a39cb109ed72a943986ff613f5476db37e49819b/paper/main.pdf
+  note: Frozen 44-page manuscript and precise source anchors in verification/targets.tsv.
+status:
+  scope: 5 frozen declarations in group Coupling; 89 total across 16 independent groups.
+    All passed local statement correspondence and three independent kernel checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Challenge placeholders are intentional. Solution proofs locally accepted;
+    official protected verification pending. Third-party licenses and provenance preserved
+    in NOTICE.
+  main_results:
+  - declaration: Feedback.triangularRates
+    file: FeedbackRates/Coupling/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Coupling/comparator.json
+  - declaration: Feedback.coupling
+    file: FeedbackRates/Coupling/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Coupling/comparator.json
+  - declaration: Feedback.positiveExample
+    file: FeedbackRates/Coupling/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Coupling/comparator.json
+  - declaration: Feedback.lineTest
+    file: FeedbackRates/Coupling/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Coupling/comparator.json
+  - declaration: Feedback.halfLine
+    file: FeedbackRates/Coupling/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Coupling/comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+  notes: AI-assisted statement alignment, proof work, independent semantic audit,
+    and local replay; author is responsible for the reported manuscript.
+alignment:
+  namespace: Feedback
+  statements:
+  - source: eq:uppertri triangular.tex 20 / sec:trihard invertible.tex 1
+    lean: Feedback.triangularRates
+    module: FeedbackRates.Coupling.Solution
+    status: proved
+  - source: thm:twocritical triangular.tex 76 / eq:dominance triangular.tex 57 / eq:limits
+      triangular.tex 70 / eq:signs triangular.tex 81
+    lean: Feedback.coupling
+    module: FeedbackRates.Coupling.Solution
+    status: proved
+  - source: ex:positive triangular.tex 251
+    lean: Feedback.positiveExample
+    module: FeedbackRates.Coupling.Solution
+    status: proved
+  - source: thm:line triangular.tex 280 / eq:cross triangular.tex 283 / eq:arith triangular.tex
+      293
+    lean: Feedback.lineTest
+    module: FeedbackRates.Coupling.Solution
+    status: proved
+  - source: prop:raycone triangular.tex 428 / eq:cross triangular.tex 283
+    lean: Feedback.halfLine
+    module: FeedbackRates.Coupling.Solution
+    status: proved
+review:
+  status: Local semantic assessment and kernel verification completed; protected official
+    preflight pending.

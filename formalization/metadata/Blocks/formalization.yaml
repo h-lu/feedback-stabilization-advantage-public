@@ -1,0 +1,108 @@
+version: v0.4
+project:
+  name: When does state feedback improve the rate of a linear switched system?
+  description: 'Exact state-feedback advantage for discrete-time finite matrix families:
+    equality, rational-input undecidability, sharp ratios, and structured decision
+    boundaries. This verification group contains the frozen Blocks claims.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - math.LO
+sources:
+- title: When does state feedback improve the rate of a linear switched system?
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/feedback-stabilization-advantage-public/blob/a39cb109ed72a943986ff613f5476db37e49819b/paper/main.pdf
+  note: Frozen 44-page manuscript and precise source anchors in verification/targets.tsv.
+status:
+  scope: 7 frozen declarations in group Blocks; 89 total across 16 independent groups.
+    All passed local statement correspondence and three independent kernel checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Challenge placeholders are intentional. Solution proofs locally accepted;
+    official protected verification pending. Third-party licenses and provenance preserved
+    in NOTICE.
+  main_results:
+  - declaration: Feedback.blockDual
+    file: FeedbackRates/Blocks/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Blocks/comparator.json
+  - declaration: Feedback.scalarRules
+    file: FeedbackRates/Blocks/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Blocks/comparator.json
+  - declaration: Feedback.scalarEquality
+    file: FeedbackRates/Blocks/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Blocks/comparator.json
+  - declaration: Feedback.singularBlocks
+    file: FeedbackRates/Blocks/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Blocks/comparator.json
+  - declaration: Feedback.endpointInterval
+    file: FeedbackRates/Blocks/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Blocks/comparator.json
+  - declaration: Feedback.splitTest
+    file: FeedbackRates/Blocks/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Blocks/comparator.json
+  - declaration: Feedback.splitExample
+    file: FeedbackRates/Blocks/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Blocks/comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+  notes: AI-assisted statement alignment, proof work, independent semantic audit,
+    and local replay; author is responsible for the reported manuscript.
+alignment:
+  namespace: Feedback
+  statements:
+  - source: thm:dual split.tex 46 / eq:dual split.tex 48
+    lean: Feedback.blockDual
+    module: FeedbackRates.Blocks.Solution
+    status: proved
+  - source: sec:dual split.tex 10 / eq:common split.tex 105
+    lean: Feedback.scalarRules
+    module: FeedbackRates.Blocks.Solution
+    status: proved
+  - source: sec:dual split.tex 10 / thm:dual split.tex 46
+    lean: Feedback.scalarEquality
+    module: FeedbackRates.Blocks.Solution
+    status: proved
+  - source: sec:dual split.tex 10 / sec:invariant criterion.tex 110
+    lean: Feedback.singularBlocks
+    module: FeedbackRates.Blocks.Solution
+    status: proved
+  - source: sec:extremal split.tex 113 / eq:endcost split.tex 135
+    lean: Feedback.endpointInterval
+    module: FeedbackRates.Blocks.Solution
+    status: proved
+  - source: thm:split split.tex 153 / eq:T split.tex 143 / eq:split split.tex 158
+    lean: Feedback.splitTest
+    module: FeedbackRates.Blocks.Solution
+    status: proved
+  - source: ex:split split.tex 225 / fig:envelope split.tex 257
+    lean: Feedback.splitExample
+    module: FeedbackRates.Blocks.Solution
+    status: proved
+review:
+  status: Local semantic assessment and kernel verification completed; protected official
+    preflight pending.

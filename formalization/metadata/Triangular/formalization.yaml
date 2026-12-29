@@ -1,0 +1,94 @@
+version: v0.4
+project:
+  name: When does state feedback improve the rate of a linear switched system?
+  description: 'Exact state-feedback advantage for discrete-time finite matrix families:
+    equality, rational-input undecidability, sharp ratios, and structured decision
+    boundaries. This verification group contains the frozen Triangular claims.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - math.LO
+sources:
+- title: When does state feedback improve the rate of a linear switched system?
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/feedback-stabilization-advantage-public/blob/a39cb109ed72a943986ff613f5476db37e49819b/paper/main.pdf
+  note: Frozen 44-page manuscript and precise source anchors in verification/targets.tsv.
+status:
+  scope: 5 frozen declarations in group Triangular; 89 total across 16 independent
+    groups. All passed local statement correspondence and three independent kernel
+    checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Challenge placeholders are intentional. Solution proofs locally accepted;
+    official protected verification pending. Third-party licenses and provenance preserved
+    in NOTICE.
+  main_results:
+  - declaration: Feedback.triangularAlgorithm
+    file: FeedbackRates/Triangular/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Triangular/comparator.json
+  - declaration: Feedback.signAlgorithm
+    file: FeedbackRates/Triangular/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Triangular/comparator.json
+  - declaration: Feedback.orderThreeDecision
+    file: FeedbackRates/Triangular/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Triangular/comparator.json
+  - declaration: Feedback.sixDimensional
+    file: FeedbackRates/Triangular/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Triangular/comparator.json
+  - declaration: Feedback.twoModes
+    file: FeedbackRates/Triangular/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Triangular/comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+  notes: AI-assisted statement alignment, proof work, independent semantic audit,
+    and local replay; author is responsible for the reported manuscript.
+alignment:
+  namespace: Feedback
+  statements:
+  - source: sec:trihard invertible.tex 1 / eq:uppertri triangular.tex 20
+    lean: Feedback.triangularAlgorithm
+    module: FeedbackRates.Triangular.Solution
+    status: proved
+  - source: thm:twocritical triangular.tex 76 / thm:threepositive threepositive.tex
+      11 / eq:signs triangular.tex 81
+    lean: Feedback.signAlgorithm
+    module: FeedbackRates.Triangular.Solution
+    status: proved
+  - source: thm:tri introduction.tex 226 / thm:threepositive threepositive.tex 11
+    lean: Feedback.orderThreeDecision
+    module: FeedbackRates.Triangular.Solution
+    status: proved
+  - source: thm:tri introduction.tex 226 / thm:positive invertible.tex 34
+    lean: Feedback.sixDimensional
+    module: FeedbackRates.Triangular.Solution
+    status: proved
+  - source: thm:tri introduction.tex 226 / thm:binarysign binarysign.tex 11
+    lean: Feedback.twoModes
+    module: FeedbackRates.Triangular.Solution
+    status: proved
+review:
+  status: Local semantic assessment and kernel verification completed; protected official
+    preflight pending.

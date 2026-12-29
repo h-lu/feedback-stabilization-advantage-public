@@ -114,7 +114,7 @@ The PDF and standalone LaTeX source are the frozen 44-page publication. Verify t
 
 The [Lean formalization](formalization/) covers 89 distinct frozen research and supporting claims in 16 groups. All 89 passed local statement correspondence and three kernel checks (LeanChecker, ConRon and NanoDa); their axiom sets use only `propext`, `Classical.choice` and `Quot.sound`. The [target map](formalization/verification/targets.tsv) and [group verification summary](formalization/verification/groups.tsv) record the verified scope and source/export hashes. The proof code incorporates licensed four-exponentials and OpenAI/Lean library sources; see [attribution](formalization/third-party/four-exponentials/NOTICE.md).
 
-Lean 4.36.0 and the Mathlib revision are pinned. The GitHub Actions workflow rebuilds each Solution and audits the target axioms. The workflow status is shown above, separately from the completed local verification. No official protected Comparator acceptance or Palomar registration is claimed for this release. Challenge modules contain intentional statement placeholders and are not proofs.
+Lean 4.36.0 and the Mathlib revision are pinned. The GitHub Actions workflow rebuilds each Solution and audits the target axioms. The workflow status is shown above, separately from the completed local verification. An [official Palomar mechanical preflight workflow](https://github.com/h-lu/feedback-stabilization-advantage-public/actions/workflows/palomar-preflight.yml) is configured separately. Its success is not yet claimed; it is not a registration submission. No Palomar registration is claimed for this release. Challenge modules contain intentional statement placeholders and are not proofs.
 
 ## License and citation
 

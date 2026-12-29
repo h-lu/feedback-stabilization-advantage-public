@@ -1,0 +1,110 @@
+version: v0.4
+project:
+  name: When does state feedback improve the rate of a linear switched system?
+  description: 'Exact state-feedback advantage for discrete-time finite matrix families:
+    equality, rational-input undecidability, sharp ratios, and structured decision
+    boundaries. This verification group contains the frozen Decision claims.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - math.LO
+sources:
+- title: When does state feedback improve the rate of a linear switched system?
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/feedback-stabilization-advantage-public/blob/a39cb109ed72a943986ff613f5476db37e49819b/paper/main.pdf
+  note: Frozen 44-page manuscript and precise source anchors in verification/targets.tsv.
+status:
+  scope: 7 frozen declarations in group Decision; 89 total across 16 independent groups.
+    All passed local statement correspondence and three independent kernel checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Challenge placeholders are intentional. Solution proofs locally accepted;
+    official protected verification pending. Third-party licenses and provenance preserved
+    in NOTICE.
+  main_results:
+  - declaration: Feedback.representation
+    file: FeedbackRates/Decision/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Decision/comparator.json
+  - declaration: Feedback.programClasses
+    file: FeedbackRates/Decision/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Decision/comparator.json
+  - declaration: Feedback.rationalHierarchy
+    file: FeedbackRates/Decision/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Decision/comparator.json
+  - declaration: Feedback.integerHierarchy
+    file: FeedbackRates/Decision/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Decision/comparator.json
+  - declaration: Feedback.certificates
+    file: FeedbackRates/Decision/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Decision/comparator.json
+  - declaration: Feedback.rateSearches
+    file: FeedbackRates/Decision/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Decision/comparator.json
+  - declaration: Feedback.separatedEquality
+    file: FeedbackRates/Decision/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Decision/comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+  notes: AI-assisted statement alignment, proof work, independent semantic audit,
+    and local replay; author is responsible for the reported manuscript.
+alignment:
+  namespace: Feedback
+  statements:
+  - source: thm:decision introduction.tex 78 / sec:complexity complexity.tex 1
+    lean: Feedback.representation
+    module: FeedbackRates.Decision.Solution
+    status: proved
+  - source: sec:complexity complexity.tex 1
+    lean: Feedback.programClasses
+    module: FeedbackRates.Decision.Solution
+    status: proved
+  - source: thm:decision introduction.tex 78 / eq:hier complexity.tex 16 / tab:promises
+      conclusion.tex 13
+    lean: Feedback.rationalHierarchy
+    module: FeedbackRates.Decision.Solution
+    status: proved
+  - source: thm:decision introduction.tex 78 / eq:longest complexity.tex 219 / eq:code
+      complexity.tex 238 / tab:promises conclusion.tex 13
+    lean: Feedback.integerHierarchy
+    module: FeedbackRates.Decision.Solution
+    status: proved
+  - source: eq:hier complexity.tex 16 / lem:cover criterion.tex 18
+    lean: Feedback.certificates
+    module: FeedbackRates.Decision.Solution
+    status: proved
+  - source: sec:complexity complexity.tex 1 / eq:hier complexity.tex 16
+    lean: Feedback.rateSearches
+    module: FeedbackRates.Decision.Solution
+    status: proved
+  - source: sec:bitcode complexity.tex 234
+    lean: Feedback.separatedEquality
+    module: FeedbackRates.Decision.Solution
+    status: proved
+review:
+  status: Local semantic assessment and kernel verification completed; protected official
+    preflight pending.

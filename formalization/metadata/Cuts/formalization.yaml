@@ -1,0 +1,85 @@
+version: v0.4
+project:
+  name: When does state feedback improve the rate of a linear switched system?
+  description: 'Exact state-feedback advantage for discrete-time finite matrix families:
+    equality, rational-input undecidability, sharp ratios, and structured decision
+    boundaries. This verification group contains the frozen Cuts claims.'
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.DS
+  - math.LO
+sources:
+- title: When does state feedback improve the rate of a linear switched system?
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/feedback-stabilization-advantage-public/blob/a39cb109ed72a943986ff613f5476db37e49819b/paper/main.pdf
+  note: Frozen 44-page manuscript and precise source anchors in verification/targets.tsv.
+status:
+  scope: 4 frozen declarations in group Cuts; 89 total across 16 independent groups.
+    All passed local statement correspondence and three independent kernel checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Challenge placeholders are intentional. Solution proofs locally accepted;
+    official protected verification pending. Third-party licenses and provenance preserved
+    in NOTICE.
+  main_results:
+  - declaration: Feedback.cuts
+    file: FeedbackRates/Cuts/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Cuts/comparator.json
+  - declaration: Feedback.equalCosts
+    file: FeedbackRates/Cuts/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Cuts/comparator.json
+  - declaration: Feedback.remainingTest
+    file: FeedbackRates/Cuts/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Cuts/comparator.json
+  - declaration: Feedback.effectivePenalty
+    file: FeedbackRates/Cuts/Solution.lean
+    sorry_count: 0
+    comparator_config: FeedbackRates/Cuts/comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+  notes: AI-assisted statement alignment, proof work, independent semantic audit,
+    and local replay; author is responsible for the reported manuscript.
+alignment:
+  namespace: Feedback
+  statements:
+  - source: prop:cuts split.tex 275 / thm:split split.tex 153
+    lean: Feedback.cuts
+    module: FeedbackRates.Cuts.Solution
+    status: proved
+  - source: cor:unit geometry.tex 99 / sec:end conclusion.tex 1
+    lean: Feedback.equalCosts
+    module: FeedbackRates.Cuts.Solution
+    status: proved
+  - source: sec:end conclusion.tex 1 / eq:endcost split.tex 135 / eq:penalty planar.tex
+      145
+    lean: Feedback.remainingTest
+    module: FeedbackRates.Cuts.Solution
+    status: proved
+  - source: eq:penalty planar.tex 145
+    lean: Feedback.effectivePenalty
+    module: FeedbackRates.Cuts.Solution
+    status: proved
+review:
+  status: Local semantic assessment and kernel verification completed; protected official
+    preflight pending.
