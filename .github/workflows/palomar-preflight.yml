@@ -10,54 +10,12 @@ jobs:
       max-parallel: 3
       matrix:
         include:
-          - config: formalization/FeedbackRates/Rates/comparator.json
-            metadata: formalization/metadata/Rates/formalization.yaml
-            request: sf0020261229
-          - config: formalization/FeedbackRates/Range/comparator.json
-            metadata: formalization/metadata/Range/formalization.yaml
-            request: sf0120261229
-          - config: formalization/FeedbackRates/Ray/comparator.json
-            metadata: formalization/metadata/Ray/formalization.yaml
-            request: sf0220261229
-          - config: formalization/FeedbackRates/Blocks/comparator.json
-            metadata: formalization/metadata/Blocks/formalization.yaml
-            request: sf0320261229
-          - config: formalization/FeedbackRates/Decision/comparator.json
-            metadata: formalization/metadata/Decision/formalization.yaml
-            request: sf0420261229
-          - config: formalization/FeedbackRates/Histories/comparator.json
-            metadata: formalization/metadata/Histories/formalization.yaml
-            request: sf0520261229
-          - config: formalization/FeedbackRates/Accuracy/comparator.json
-            metadata: formalization/metadata/Accuracy/formalization.yaml
-            request: sf0620261229
-          - config: formalization/FeedbackRates/Changes/comparator.json
-            metadata: formalization/metadata/Changes/formalization.yaml
-            request: sf0720261229
-          - config: formalization/FeedbackRates/Cuts/comparator.json
-            metadata: formalization/metadata/Cuts/formalization.yaml
-            request: sf0820261229
-          - config: formalization/FeedbackRates/Coupling/comparator.json
-            metadata: formalization/metadata/Coupling/formalization.yaml
-            request: sf0920261229
           - config: formalization/FeedbackRates/Arithmetic/comparator.json
             metadata: formalization/metadata/Arithmetic/formalization.yaml
-            request: sf1020261229
-          - config: formalization/FeedbackRates/OrderThree/comparator.json
-            metadata: formalization/metadata/OrderThree/formalization.yaml
-            request: sf1120261229
+            request: sf10r20261229
           - config: formalization/FeedbackRates/Triangular/comparator.json
             metadata: formalization/metadata/Triangular/formalization.yaml
-            request: sf1220261229
-          - config: formalization/FeedbackRates/OneEntry/comparator.json
-            metadata: formalization/metadata/OneEntry/formalization.yaml
-            request: sf1320261229
-          - config: formalization/FeedbackRates/Affine/comparator.json
-            metadata: formalization/metadata/Affine/formalization.yaml
-            request: sf1420261229
-          - config: formalization/FeedbackRates/Covering/comparator.json
-            metadata: formalization/metadata/Covering/formalization.yaml
-            request: sf1520261229
+            request: sf12r20261229
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ${{ github.repository }}
