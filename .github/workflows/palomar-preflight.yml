@@ -12,10 +12,10 @@ jobs:
         include:
           - config: formalization/FeedbackRates/Arithmetic/comparator.json
             metadata: formalization/metadata/Arithmetic/formalization.yaml
-            request: sf10r20261229
+            request: sf10r2612290
           - config: formalization/FeedbackRates/Triangular/comparator.json
             metadata: formalization/metadata/Triangular/formalization.yaml
-            request: sf12r20261229
+            request: sf12r2612290
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ${{ github.repository }}
