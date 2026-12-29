@@ -42,13 +42,13 @@ jobs:
             request: sf0920261229
           - config: formalization/FeedbackRates/Arithmetic/comparator.json
             metadata: formalization/metadata/Arithmetic/formalization.yaml
-            request: sf1020261229
+            request: sf10r2612290
           - config: formalization/FeedbackRates/OrderThree/comparator.json
             metadata: formalization/metadata/OrderThree/formalization.yaml
             request: sf1120261229
           - config: formalization/FeedbackRates/Triangular/comparator.json
             metadata: formalization/metadata/Triangular/formalization.yaml
-            request: sf1220261229
+            request: sf12r2612290
           - config: formalization/FeedbackRates/OneEntry/comparator.json
             metadata: formalization/metadata/OneEntry/formalization.yaml
             request: sf1320261229

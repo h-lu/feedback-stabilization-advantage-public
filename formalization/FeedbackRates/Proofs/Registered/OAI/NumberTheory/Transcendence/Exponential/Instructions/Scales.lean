@@ -192,7 +192,8 @@ private theorem approx_ev (h : Large B) (z : ℂ) :
   filter_upwards [eventually_ge_atTop 0, jetOrder_bound c] with D hD hP
   obtain ⟨hp, _, _, hcp, hl, -⟩ := hP
   let N : ℕ := 10 * B.s^3000000 * jetOrder D
-  have he : (N : ℝ) = 10 * rate B * jetOrder D := by simp [N, rate]
+  have he : (N : ℝ) = 10 * rate B * jetOrder D := by
+    simp only [N, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_pow, rate]
   refine ⟨(hc _ hp).1.mono hcp, ((hc _ hp).2 N).mono he.le ?_⟩
   rw [he]
   linarith [mul_le_mul_of_nonneg_right (rate_one (B := B)) hD,

@@ -6,6 +6,12 @@ on:
   pull_request:
     paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'SHA256SUMS']
   workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Verification scope (full is always used for ordinary pushes and pull requests)'
+        type: choice
+        default: full
+        options: [full, repaired]
 permissions:
   contents: read
 jobs:
@@ -16,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        group: [Accuracy, Affine, Arithmetic, Blocks, Changes, Coupling, Covering, Cuts, Decision, Histories, OneEntry, OrderThree, Range, Rates, Ray, Triangular]
+        group: ${{ fromJSON(inputs.scope == 'repaired' && '["Arithmetic","Triangular"]' || '["Accuracy","Affine","Arithmetic","Blocks","Changes","Coupling","Covering","Cuts","Decision","Histories","OneEntry","OrderThree","Range","Rates","Ray","Triangular"]') }}
     env:
       LEAN_NUM_THREADS: "2"
       LAKE_ARTIFACT_CACHE: "false"
