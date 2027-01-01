@@ -1,5 +1,9 @@
 # When does state feedback improve the rate of a linear switched system?
 
+[![Lean verification](https://github.com/h-lu/feedback-stabilization-advantage-public/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/feedback-stabilization-advantage-public/actions/workflows/lean.yml)
+
+**Formalization scope:** All 89 selected research and supporting targets in 16 groups passed official verification across the initial and compatibility-repair runs. [initial partial run](https://github.com/h-lu/feedback-stabilization-advantage-public/actions/runs/52417116541) · [official run 2](https://github.com/h-lu/feedback-stabilization-advantage-public/actions/runs/52431460008).
+
 **Haibo Lu · Shanghai Institute of Technology**
 
 [Read the paper (44 pages)](paper/main.pdf) · [Standalone LaTeX source](paper/source.zip)
@@ -110,7 +114,7 @@ These are discrete-time finite-matrix-family results. They do not give a general
 
 The PDF and standalone LaTeX source are the frozen 44-page publication. Verify the files with `sha256sum -c SHA256SUMS`; the source archive contains its own manifest and reconstruction instructions.
 
-[![Lean verification](https://github.com/h-lu/feedback-stabilization-advantage-public/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/feedback-stabilization-advantage-public/actions/workflows/lean.yml)
+
 
 The [Lean formalization](formalization/) covers 89 distinct frozen research and supporting claims in 16 groups. All 89 passed local statement correspondence and three kernel checks (LeanChecker, ConRon and NanoDa); their axiom sets use only `propext`, `Classical.choice` and `Quot.sound`. The [target map](formalization/verification/targets.tsv) and [group verification summary](formalization/verification/groups.tsv) record the verified scope and source/export hashes. The proof code incorporates licensed four-exponentials and OpenAI/Lean library sources; see [attribution](formalization/third-party/four-exponentials/NOTICE.md).
 
